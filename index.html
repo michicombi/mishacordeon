@@ -557,187 +557,19 @@ ol#lista{
   #caja .w,#pcaja .w{width:clamp(2.6rem,5.2vw,3.4rem);height:clamp(10.5rem,22vw,14rem);font-size:.82rem;padding-bottom:9px}
   #caja .n,#pcaja .n{width:clamp(1.7rem,3.4vw,2.2rem);height:clamp(6.5rem,13.6vw,8.7rem);margin:0 calc(clamp(1.7rem,3.4vw,2.2rem) / -2);font-size:.68rem;padding-bottom:8px}
 }
-
-/* ==================== REDISEÑO VISUAL + MENÚ AMPLIADO + BILINGÜE ES/EN ==================== */
-.sitebar{
-  background:rgba(255,255,255,.78);
-  backdrop-filter:blur(12px);
-  -webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-  max-width:100%;
-  padding:14px clamp(16px,4vw,48px);
-}
-:root[data-theme="dark"] .sitebar{
-  background:rgba(15,23,42,.82);
-}
-@media(prefers-color-scheme:dark){
-  :root:not([data-theme="light"]) .sitebar{
-    background:rgba(15,23,42,.82);
-  }
-}
-.sitebar-inner{
-  max-width:1120px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:16px;
-  width:100%;
-}
-.sitebar-meta{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  justify-content:flex-end;
-}
-.lang-switch{
-  display:inline-flex;
-  align-items:center;
-  background:var(--surface-alt);
-  border:1px solid var(--line);
-  border-radius:12px;
-  padding:3px;
-  gap:2px;
-  box-shadow:var(--shadow-sm);
-}
-.lang-btn{
-  border:0;
-  background:transparent;
-  color:var(--muted);
-  font:inherit;
-  font-size:.82rem;
-  font-weight:800;
-  padding:6px 11px;
-  min-height:36px;
-  border-radius:9px;
-  cursor:pointer;
-  touch-action:manipulation;
-  transition:background .15s ease, color .15s ease, box-shadow .15s ease;
-}
-.lang-btn:hover{
-  color:var(--ink);
-  background:var(--accent-soft);
-}
-.lang-btn.active{
-  background:var(--accent);
-  color:#fff;
-  box-shadow:0 3px 10px rgba(36,84,216,.28);
-}
-
-/* Menú principal mejorado (6 accesos directos + indicador activo) */
-.menu{
-  gap:8px;
-  padding:10px max(14px, env(safe-area-inset-right,0px)) 10px max(14px, env(safe-area-inset-left,0px));
-  background:var(--surface);
-  border-bottom:1px solid var(--line);
-  box-shadow:0 6px 20px rgba(15,23,42,.06);
-  align-items:center;
-}
-.menu .nav-btn{
-  border:1px solid var(--line);
-  background:var(--surface-alt);
-  color:var(--ink);
-  border-radius:999px;
-  padding:9px 16px;
-  min-height:42px;
-  font:inherit;
-  font-size:.88rem;
-  font-weight:750;
-  cursor:pointer;
-  display:inline-flex;
-  align-items:center;
-  gap:6px;
-  white-space:nowrap;
-  touch-action:manipulation;
-  transition:all .16s ease;
-}
-.menu .nav-btn:hover{
-  border-color:var(--accent);
-  background:var(--accent-soft);
-  color:var(--accent-hover);
-  transform:translateY(-1px);
-}
-.menu .nav-btn.is-active{
-  background:var(--accent);
-  border-color:var(--accent);
-  color:#fff;
-  box-shadow:0 6px 16px rgba(36,84,216,.28);
-}
-.menu-lang{
-  margin-left:auto;
-  display:none;
-}
-.viewbar-right .lang-switch{
-  display:inline-flex;
-}
-
-/* Hero y tarjetas más pulidas */
-.hero{
-  padding:clamp(22px,5vw,56px) 0 26px;
-}
-.homecard{
-  position:relative;
-  overflow:hidden;
-}
-.homecard::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto 0;
-  height:4px;
-  background:linear-gradient(90deg,var(--accent),var(--abre));
-  opacity:.85;
-}
-.homecards-3{
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:18px;
-  margin:0 0 28px;
-}
-@media(max-width:900px){
-  .homecards-3{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:680px){
-  .homecards-3{grid-template-columns:1fr}
-  .sitebar-inner{flex-wrap:wrap}
-  .sitebar small{display:none}
-  .menu{
-    justify-content:flex-start;
-    overflow-x:auto;
-    flex-wrap:nowrap;
-    -webkit-overflow-scrolling:touch;
-    scrollbar-width:none;
-  }
-  .menu::-webkit-scrollbar{display:none}
-  .menu .nav-btn{flex:none;padding:8px 13px;font-size:.84rem}
-}
 </style>
 </head>
 <body>
 <header class="sitebar" id="sitebar">
-  <div class="sitebar-inner">
-    <div class="brand"><span class="brandmark">♫</span><span>mishacordeon</span></div>
-    <div class="sitebar-meta">
-      <small data-i18n="site_tagline">Tu espacio para aprender acordeón y guitarra</small>
-      <div class="lang-switch" role="group" aria-label="Idioma / Language">
-        <button type="button" class="lang-btn active" data-lang-btn="es">ES</button>
-        <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
-      </div>
-      <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false">◐ Modo oscuro</button>
-    </div>
+  <div class="brand"><span class="brandmark">♫</span><span>mishacordeon</span></div>
+  <div class="sitebar-meta">
+    <small>Tu espacio para aprender acordeón y guitarra</small>
+    <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false">◐ Modo oscuro</button>
   </div>
 </header>
-<nav class="menu" id="mainMenu" aria-label="Menú principal">
-  <button type="button" class="nav-btn is-active" data-go="homeView" data-nav="homeView" data-i18n="nav_home">🏠 Inicio</button>
-  <button type="button" class="nav-btn" data-go="melodyView" data-nav="melodyView" data-i18n="nav_melodies">🎵 Sacar melodías</button>
-  <button type="button" class="nav-btn" data-go="searchView" data-nav="searchView" data-i18n="nav_accordion">🪗 Acordeón</button>
-  <button type="button" class="nav-btn" data-go="guitarView" data-nav="guitarView" data-i18n="nav_guitar">🎸 Guitarra</button>
-  <button type="button" class="nav-btn" data-go="practiceView" data-nav="practiceView" data-i18n="nav_practice">🎯 Prácticas</button>
-  <button type="button" class="nav-btn" data-go="practiceView" data-nav="chords" data-jump="acChordPanel" data-tab="ac" data-i18n="nav_chords">🎼 Acordes</button>
-  <div class="lang-switch menu-lang" id="menuLangSwitch" role="group" aria-label="Idioma / Language">
-    <button type="button" class="lang-btn active" data-lang-btn="es">ES</button>
-    <button type="button" class="lang-btn" data-lang-btn="en">EN</button>
-  </div>
+<nav class="menu">
+  <button type="button" class="backbtn" data-go="melodyView">🎵 Sacar melodías</button>
+  <button type="button" class="backbtn" data-go="practiceView">🎯 Prácticas</button>
 </nav>
 
 <section id="melodyView" class="view" hidden>
@@ -793,8 +625,7 @@ ol#lista{
   <div class="viewbar">
     <button class="backbtn" type="button" data-go="homeView">← Inicio</button>
     <div class="viewbar-right">
-      <span class="viewtag" data-i18n="tag_search">BUSCAR MELODÍA</span>
-      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" class="lang-btn active" data-lang-btn="es">ES</button><button type="button" class="lang-btn" data-lang-btn="en">EN</button></div>
+      <span class="viewtag">BUSCAR MELODÍA</span>
       <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false">◐ Modo oscuro</button>
     </div>
   </div>
@@ -851,8 +682,7 @@ ol#lista{
   <div class="viewbar">
     <button class="backbtn" type="button" data-go="homeView">← Inicio</button>
     <div class="viewbar-right">
-      <span class="viewtag" data-i18n="tag_practice">MODO PRÁCTICA</span>
-      <div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" class="lang-btn active" data-lang-btn="es">ES</button><button type="button" class="lang-btn" data-lang-btn="en">EN</button></div>
+      <span class="viewtag">MODO PRÁCTICA</span>
       <button class="theme-btn" type="button" data-theme-toggle aria-pressed="false">◐ Modo oscuro</button>
     </div>
   </div>
@@ -991,7 +821,7 @@ ol#lista{
 <section id="guitarView" class="view" hidden>
   <div class="viewbar">
     <button class="backbtn" type="button" data-go="homeView">← Inicio</button>
-    <div class="viewbar-right"><span class="viewtag" data-i18n="tag_guitar">GUITARRA</span><div class="lang-switch" role="group" aria-label="Idioma / Language"><button type="button" class="lang-btn active" data-lang-btn="es">ES</button><button type="button" class="lang-btn" data-lang-btn="en">EN</button></div><button class="theme-btn" type="button" data-theme-toggle aria-pressed="false">◐ Modo oscuro</button></div>
+    <span class="viewtag">GUITARRA</span>
   </div>
   <h2>Buscar melodía de guitarra</h2>
   <div class="fila">
@@ -1156,9 +986,15 @@ function oirMelodiaTranspuesta(){
 function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j|=b;if(i<j){[re[i],re[j]]=[re[j],re[i]]}}for(let L=2;L<=n;L<<=1){const a=-2*Math.PI/L;for(let k=0;k<L/2;k++){const c=Math.cos(a*k),s=Math.sin(a*k);for(let i=k;i<n;i+=L){const j=i+L/2,r=re[j]*c-im[j]*s,q=re[j]*s+im[j]*c;re[j]=re[i]-r;im[j]=im[i]-q;re[i]+=r;im[i]+=q}}}}
 let extras=[],UMBRAL=.7;
 function varias(mag,sr,T){const m=mag.slice(),res=[];let primero=0;const pico=f=>{let p=0;for(let b=f*.975*T/sr|0,z=Math.ceil(f*1.025*T/sr);b<=z&&b<T/2;b++)p=Math.max(p,m[b]);return p};
-for(let n=0;n<3;n++){let mejor=0,nota=0;for(let c=0;c<42;c++){const f=440*2**((52+c-69)/12),h=[1,2,3,4,5,6].map(k=>pico(f*k));if(h[0]<.35*Math.max(...h))continue;const q=h.reduce((a,v,k)=>a+v*.75**k,0);if(q>mejor){mejor=q;nota=52+c}}
+for(let n=0;n<3;n++){let mejor=0,nota=0;for(let c=0;c<K;c++){const f=440*2**((LO+c-69)/12),h=[1,2,3,4,5,6].map(k=>pico(f*k));if(h[0]<.35*Math.max(...h))continue;const q=h.reduce((a,v,k)=>a+v*.75**k,0);if(q>mejor){mejor=q;nota=LO+c}}
 if(!nota||(n&&mejor<UMBRAL*primero))break;if(!n)primero=mejor;res.push(nota);const f=440*2**((nota-69)/12);for(let k=1;k<=10;k++)for(let b=Math.max((f*k*.97*T/sr|0)-3,0),z=Math.ceil(f*k*1.03*T/sr)+3;b<=z&&b<T/2;b++)m[b]*=.1}return res}
-async function melodia(x,sr,paso){extras=[];const T=4096,LO=52,K=42,S=[],E=[],CR=[];
+let LO=52,K=42,ataques=[];
+function partir(l,sr,at=ataques){return l.flatMap(n=>{const c=at.map(t=>(t*128+1100)/sr-.07).filter(t=>t>n.a+.095&&t<n.z-.05),b=[n.a,...c,n.z];return b.slice(0,-1).map((a,i)=>({...n,a,z:i<b.length-2?b[i+1]-.025:b[i+1]}))})}
+function buscaAtaques(x,paso){const e=[];for(let i=0;i+256<x.length;i+=paso){let q=0;for(let j=i+1;j<i+256;j++)q+=(x[j]-x[j-1])**2+x[j]**2*.3;e.push(Math.sqrt(q/256))}
+  const tope=e.reduce((a,b)=>Math.max(a,b),0),d=e.map((v,i)=>Math.max(0,v-Math.min(...e.slice(Math.max(0,i-5),i+1)))),out=[];
+  d.forEach((v,i)=>{const z=d.slice(Math.max(0,i-5),i+6);if(v>tope*.1&&v>e[i]*.3&&v===Math.max(...z)&&!(i-out[out.length-1]<6))out.push(i)});
+  return out.map(i=>i+256/128-1100/128+4)}
+async function melodia(x,sr,paso){ataques=buscaAtaques(x,paso);extras=[];const T=4096,S=[],E=[],CR=[];
 for(let i=0,k=0;i+T<x.length;i+=paso,k++){const re=new Float32Array(T),im=new Float32Array(T);let e=0;for(let n=0;n<1536;n++){re[n]=x[i+n]*(.5-.5*Math.cos(2*Math.PI*n/1536));e+=x[i+n]**2}fft(re,im);const mag=new Float32Array(T/2);for(let b=1;b<T/2;b++)mag[b]=Math.sqrt(Math.hypot(re[b],im[b]));
 const cr=CR[(i+768)/sr|0]||(CR[(i+768)/sr|0]=Array(12).fill(0));for(let b=23;b<372;b++)cr[Math.round(69+12*Math.log2(b*sr/T/440))%12]+=mag[b]**2;
 const v=new Float32Array(K);let top=0;for(let c=0;c<K;c++){const f=440*2**((LO+c-69)/12);for(let h=1;h<=6;h++){const a=f*h*.975*T/sr|0,z=Math.ceil(f*h*1.025*T/sr);let p=0;for(let b=a;b<=z&&b<T/2;b++)p=Math.max(p,mag[b]);v[c]+=p*.75**(h-1)}top=Math.max(top,v[c])}
@@ -1217,7 +1053,7 @@ function acomoda(){
 let crudo=null;
 function segmenta(){if(!crudo)return;const{c,paso,centro,sr}=crudo,min=+$('detalle').value;
 audio=[];for(let i=0;i<c.length;){let j=i;while(c[j]==c[i]&&j<c.length)j++;if(c[i]&&j-i>=min)audio.push({n:c[i],a:i*paso/sr+centro,z:j*paso/sr+centro});i=j}
-const vivas={};for(let t=0;t<=c.length;t++){const hay=t<c.length&&c[t]?extras[t].filter(n=>n!=c[t]):[];hay.forEach((n,k)=>{vivas[n]=vivas[n]||{t,v:Math.min(k+1,2)}});for(const n in vivas)if(!hay.includes(+n)){const o=vivas[n];if(t-o.t>=min+7)audio.push({n:+n,v:o.v,a:o.t*paso/sr+centro,z:t*paso/sr+centro});delete vivas[n]}}acomoda()}
+const vivas={};for(let t=0;t<=c.length;t++){const hay=t<c.length&&c[t]?extras[t].filter(n=>n!=c[t]):[];hay.forEach((n,k)=>{vivas[n]=vivas[n]||{t,v:Math.min(k+1,2)}});for(const n in vivas)if(!hay.includes(+n)){const o=vivas[n];if(t-o.t>=min+7)audio.push({n:+n,v:o.v,a:o.t*paso/sr+centro,z:t*paso/sr+centro});delete vivas[n]}}audio=partir(audio,sr,crudo.ataques||[]);acomoda()}
 
 let urlAudio=null,sonido=null,alt=null;
 function respaldo(buf=()=>sonido,vel='vel',detuneFn=()=>0){
@@ -1256,7 +1092,7 @@ $('arch').onchange=async e=>{
     const sr=11025,off=new OfflineAudioContext(1,Math.ceil(Math.min(buf.duration,300)*sr),sr),s=off.createBufferSource();
     s.buffer=buf;s.connect(off.destination);s.start();
     const x=(await off.startRendering()).getChannelData(0),paso=128,c=await melodia(x,sr,paso),centro=768/sr;
-    crudo={c,paso,centro,sr};segmenta();
+    crudo={c,paso,centro,sr,ataques};segmenta();
   }catch(err){console.error(err);$('estado').textContent='No se pudo procesar ('+(err&&err.message||err)+'). Prueba un pedazo corto en MP3.'}
 };
 
@@ -1320,8 +1156,9 @@ function dibuja(t){
 (function ciclo(){
   const a=alt||$('au');
   if(!a.paused){
-    const h=notas.filter(p=>a.currentTime>=p.a&&a.currentTime<p.z),k=h.map(p=>p.r+'-'+p.i+p.c+(p.fuera?'f':'')).join();
-    if(k!=ult){ult=k;marca(h)}
+    const h=notas.filter(p=>a.currentTime>=p.a&&a.currentTime<p.z),k=h.map(p=>p.r+'-'+p.i+p.c+(p.fuera?'f':'')+p.a).join();
+    if(k!=ult){ult=k;marca(h);document.querySelectorAll('#caja button[data-rep]').forEach(b=>delete b.dataset.rep);
+      h.forEach(p=>{const l=notas.filter(q=>q.r===p.r&&q.i===p.i&&q.c===p.c&&q.a<=p.a).sort((x,y)=>y.a-x.a);let n=1;while(l[n]&&l[n-1].a-l[n].z<.3)n++;const b=document.getElementById('b'+p.r+p.i);if(b&&n>1){b.dataset.rep='×'+n;const t=document.getElementById('ahora');t.textContent+=' ×'+n}})}
   }
   dibuja(a.currentTime);
   requestAnimationFrame(ciclo);
@@ -1502,7 +1339,7 @@ $('gArch').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   if(alt)alt.pause();alt=buf=null;crudas=[];acs=[];arma();
   if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(f);au.src=url;aviso('Analizando…');
-  const antes=[acordes,extras];UMBRAL=.45;
+  const antes=[acordes,extras];UMBRAL=.45;LO=40;K=52;
   try{
     ctx=ctx||new AudioContext();
     const b=await ctx.decodeAudioData(await f.arrayBuffer()),sr=11025,off=new OfflineAudioContext(1,Math.ceil(Math.min(b.duration,300)*sr),sr),s=off.createBufferSource();
@@ -1510,16 +1347,16 @@ $('gArch').onchange=async e=>{
     const x=(await off.startRendering()).getChannelData(0),paso=128,c=await melodia(x,sr,paso),centro=768/sr;
     for(let i=0;i<c.length;){
       let j=i;while(j<c.length&&c[j]===c[i])j++;
-      if(c[i]&&j-i>=7){
+      if(c[i]&&j-i>=5){
         const votos={};for(let t=i;t<j;t++)extras[t].forEach(n=>{if([3,4,5,7,8,9].includes(Math.abs(n-c[i])))votos[n]=(votos[n]||0)+1});
         const [n2,v]=Object.entries(votos).sort((a,b)=>b[1]-a[1])[0]||[0,0];
         crudas.push({n:c[i],n2:v>=(j-i)*.4?+n2:0,a:i*paso/sr+centro,z:j*paso/sr+centro});
       }
       i=j;
     }
-    acs=acordes.map((a,k)=>acordes[k-k%2]||a);buf=b;arma();aviso(`Listo: ${notas.length} notas. Dale play.`);
+    acs=acordes.map((a,k)=>acordes[k-k%2]||a);crudas=partir(crudas,sr);buf=b;arma();aviso(`Listo: ${notas.length} notas. Dale play.`);
   }catch(err){aviso('No se pudo analizar: '+err.message)}
-  [acordes,extras]=antes;UMBRAL=.7;
+  [acordes,extras]=antes;UMBRAL=.7;LO=52;K=42;
 };
 function respalda(){if(!buf)return aviso('Espera a que termine de analizar.');alt=alt||respaldo(()=>buf,'gVel');alt.paused?alt.play():alt.pause()}
 $('gPlay').onclick=()=>{if(!au.getAttribute('src'))return aviso('Primero elige un archivo.');if(alt||au.error)return respalda();au.playbackRate=+$('gVel').value;au.paused?au.play().catch(respalda):au.pause()};
@@ -7135,343 +6972,6 @@ t.addEventListener('click',e=>{const x=e.offsetX,x0=58,x1=au.currentTime+(x-x0)/
 t.insertAdjacentHTML('afterend','<p class="practiceHint">Para repetir: toca la primera nota y luego la última en la barra de notas.</p>')})();
 </script>
 <style>#caja,#pcaja{overflow-x:auto}#caja .h,#pcaja .h{width:max-content;min-width:100%;gap:4px}#caja .b,#pcaja .b{width:clamp(28px,6.6vw,56px);height:auto;aspect-ratio:1;flex:none}</style>
-
-<script id="uiLangAndNav">
-(()=>{
-  const LANG_KEY='mishacordeon-lang';
-  let currentLang='es';
-
-  const T={
-    es:{
-      site_tagline:'Tu espacio para aprender acordeón y guitarra',
-      nav_home:'🏠 Inicio',
-      nav_melodies:'🎵 Sacar melodías',
-      nav_accordion:'🪗 Acordeón',
-      nav_guitar:'🎸 Guitarra',
-      nav_practice:'🎯 Prácticas',
-      nav_chords:'🎼 Acordes',
-      tag_search:'BUSCAR MELODÍA',
-      tag_practice:'MODO PRÁCTICA',
-      tag_guitar:'GUITARRA',
-      theme_dark:'◐ Modo oscuro',
-      theme_light:'☀ Modo claro',
-      // Home
-      eyebrow:'♫ Herramientas para acordeón y guitarra',
-      hero_h1_a:'Tu acordeón.',
-      hero_h1_b:'Tu música.',
-      hero_p:'Practica tus melodías o encuentra qué botones tocar en tus canciones favoritas. Todo en un solo lugar.',
-      home_card1_h2:'Practicar acordeón',
-      home_card1_p:'Repasa notas, escalas y acordes en botones o teclas con una práctica interactiva.',
-      home_card1_btn:'Practicar ahora →',
-      home_card2_h2:'Buscar una melodía',
-      home_card2_p:'Sube un audio o video y consulta las notas, los botones, el transporte y el sentido del fuelle.',
-      home_card2_btn:'Buscar melodía →',
-      home_card3_h2:'Melodía de guitarra',
-      home_card3_p:'Sube un audio y mira la melodía en el diapasón, con los acordes del acompañamiento.',
-      home_card3_btn:'Abrir guitarra →',
-      home_foot:'mishacordeon · Aprende, practica y toca a tu ritmo.',
-      // Melody view
-      mel_h1:'Sacar melodías',
-      mel_ac_h2:'Acordeón',
-      mel_ac_p:'Botones o teclas, con transporte de tono y reproducción lenta.',
-      mel_gt_h2:'Guitarra',
-      mel_gt_p:'Melodía y acordes en el diapasón con afinación exacta.',
-      open_btn:'Abrir',
-      back_home:'← Inicio',
-      // Search view (Accordion)
-      search_p:'Sube una canción o un video y mira qué botón tocar. En canciones con banda sigue la melodía que más se oye (a veces la voz), así que puede equivocarse.',
-      tr_title:'Transporte:',
-      tr_reset:'Original',
-      tr_hear:'▶ Oír melodía transpuesta',
-      iax_title:'🤖 IA Extractora',
-      iax_go:'✨ Extraer melodía con IA',
-      iax_cancel:'✕ Cancelar',
-      iax_normal:'↩ Volver a la detección normal',
-      iax_msg:'Opcional: después de subir tu archivo, la IA separa la batería y el bajo y vuelve a sacar las notas con una red neuronal. Todo lo demás funciona igual.',
-      play_btn:'▶ Reproducir / ⏸ Pausa',
-      start_btn:'⏮ Inicio',
-      ac_status_init:'También puedes tocar los botones para oírlos.',
-      bellows_legend:'<b style="color:var(--cierra)">● Azul intenso: cierra ▶◀</b> &nbsp; <b style="color:var(--abre)">● Celeste: abre ◀▶</b>',
-      // Practice view
-      pr_h1:'Prácticas',
-      tab_ac:'🪗 Acordeón',
-      tab_gt:'🎸 Guitarra',
-      esc_hear:'▶ Escuchar escala',
-      pr_status_init:'Selecciona una nota para escucharla.',
-      pr_ac_h2:'Acordeón para practicar',
-      ac_chord_h2:'Biblioteca de acordes',
-      ac_chord_hear:'▶ Escuchar acorde',
-      ac_chord_info:'Elige un acorde para iluminar sus botones o teclas en el acordeón de arriba.',
-      tip_h2:'Consejo de práctica',
-      tip_p:'Toca la escala lentamente en tu acordeón, una nota a la vez. Cuando te salga con seguridad, vuelve a empezar un poco más rápido. La constancia gana; intentar correr desde la primera vuelta suele acabar en un pequeño desastre musical.',
-      bass_h2:'Bajos del acordeón',
-      bass_info:'Disposición estándar de teclas: fila de bajo, acorde mayor y acorde menor.',
-      // Guitar practice
-      gt_h2:'Tu guitarra',
-      gt_stop:'⏹ Parar',
-      gt_chords_h2:'Acordes',
-      gt_strum:'▶ Rasguear',
-      gt_strums_h2:'Rasgueos',
-      gt_strum_go:'▶ Practicar / parar',
-      gt_circles_h2:'Círculos armónicos',
-      gt_circle_hear:'▶ Escuchar círculo',
-      gt_scales_h2:'Escalas',
-      gt_req_h2:'Requintos',
-      gt_req_go:'▶ Practicar',
-      // Guitar melody view
-      gmel_h2:'Buscar melodía de guitarra',
-      gmel_back:'⏪ 5 s',
-      gmel_status:'Elige un archivo.'
-    },
-    en:{
-      site_tagline:'Your space to learn accordion and guitar',
-      nav_home:'🏠 Home',
-      nav_melodies:'🎵 Find melodies',
-      nav_accordion:'🪗 Accordion',
-      nav_guitar:'🎸 Guitar',
-      nav_practice:'🎯 Practice',
-      nav_chords:'🎼 Chords',
-      tag_search:'FIND MELODY',
-      tag_practice:'PRACTICE MODE',
-      tag_guitar:'GUITAR',
-      theme_dark:'◐ Dark mode',
-      theme_light:'☀ Light mode',
-      // Home
-      eyebrow:'♫ Tools for accordion and guitar',
-      hero_h1_a:'Your accordion.',
-      hero_h1_b:'Your music.',
-      hero_p:'Practice your melodies or find which buttons to press for your favorite songs. All in one place.',
-      home_card1_h2:'Practice accordion',
-      home_card1_p:'Review notes, scales, and chords on button or piano accordion with interactive practice.',
-      home_card1_btn:'Practice now →',
-      home_card2_h2:'Find a melody',
-      home_card2_p:'Upload audio or video and see the notes, buttons, transposition, and bellows direction.',
-      home_card2_btn:'Find melody →',
-      home_card3_h2:'Guitar melody',
-      home_card3_p:'Upload an audio file and see the melody on the fretboard along with the backing chords.',
-      home_card3_btn:'Open guitar →',
-      home_foot:'mishacordeon · Learn, practice, and play at your own pace.',
-      // Melody view
-      mel_h1:'Find melodies',
-      mel_ac_h2:'Accordion',
-      mel_ac_p:'Buttons or keys, with key transposition and slow playback.',
-      mel_gt_h2:'Guitar',
-      mel_gt_p:'Melody and chords on the fretboard with accurate tuning.',
-      open_btn:'Open',
-      back_home:'← Home',
-      // Search view (Accordion)
-      search_p:'Upload a song or video and see which button to press. On full-band tracks it follows the loudest melody (sometimes the vocals), so it may make mistakes.',
-      tr_title:'Transpose:',
-      tr_reset:'Original',
-      tr_hear:'▶ Hear transposed melody',
-      iax_title:'🤖 AI Extractor',
-      iax_go:'✨ Extract melody with AI',
-      iax_cancel:'✕ Cancel',
-      iax_normal:'↩ Back to normal detection',
-      iax_msg:'Optional: after uploading your file, AI separates drums and bass and re-extracts the notes using a neural network. Everything else works the same.',
-      play_btn:'▶ Play / ⏸ Pause',
-      start_btn:'⏮ Start',
-      ac_status_init:'You can also tap the buttons to hear them.',
-      bellows_legend:'<b style="color:var(--cierra)">● Deep blue: push ▶◀</b> &nbsp; <b style="color:var(--abre)">● Light blue: pull ◀▶</b>',
-      // Practice view
-      pr_h1:'Practice',
-      tab_ac:'🪗 Accordion',
-      tab_gt:'🎸 Guitar',
-      esc_hear:'▶ Listen to scale',
-      pr_status_init:'Select a note to hear it.',
-      pr_ac_h2:'Practice accordion',
-      ac_chord_h2:'Chord library',
-      ac_chord_hear:'▶ Listen to chord',
-      ac_chord_info:'Choose a chord to light up its buttons or keys on the accordion above.',
-      tip_h2:'Practice tip',
-      tip_p:'Play the scale slowly on your accordion, one note at a time. Once you feel confident, start again a little faster. Consistency wins; rushing on the first try usually turns into a small musical disaster.',
-      bass_h2:'Accordion basses',
-      bass_info:'Standard layout: bass row, major chord row, and minor chord row.',
-      // Guitar practice
-      gt_h2:'Your guitar',
-      gt_stop:'⏹ Stop',
-      gt_chords_h2:'Chords',
-      gt_strum:'▶ Strum',
-      gt_strums_h2:'Strumming patterns',
-      gt_strum_go:'▶ Practice / stop',
-      gt_circles_h2:'Chord progressions',
-      gt_circle_hear:'▶ Play progression',
-      gt_scales_h2:'Scales',
-      gt_req_h2:'Lead exercises',
-      gt_req_go:'▶ Practice',
-      // Guitar melody view
-      gmel_h2:'Find guitar melody',
-      gmel_back:'⏪ 5 s',
-      gmel_status:'Choose a file.'
-    }
-  };
-
-  function setText(sel, val){
-    const el=document.querySelector(sel);
-    if(el && val!==undefined) el.textContent=val;
-  }
-  function setHTML(sel, val){
-    const el=document.querySelector(sel);
-    if(el && val!==undefined) el.innerHTML=val;
-  }
-
-  function applyLang(lang){
-    currentLang=(lang==='en')?'en':'es';
-    const d=T[currentLang];
-    document.documentElement.lang=currentLang;
-    try{localStorage.setItem(LANG_KEY,currentLang)}catch(_){}
-
-    document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
-      btn.classList.toggle('active', btn.dataset.langBtn===currentLang);
-      btn.setAttribute('aria-pressed', String(btn.dataset.langBtn===currentLang));
-    });
-
-    document.querySelectorAll('[data-i18n]').forEach(el=>{
-      const key=el.dataset.i18n;
-      if(d[key]!==undefined) el.textContent=d[key];
-    });
-
-    // Home view
-    setText('#homeView .eyebrow', d.eyebrow);
-    const heroH1=document.querySelector('#homeView .hero h1');
-    if(heroH1) heroH1.innerHTML=`${d.hero_h1_a}<span>${d.hero_h1_b}</span>`;
-    setText('#homeView .hero p', d.hero_p);
-    const homeCards=document.querySelectorAll('#homeView .homecard');
-    if(homeCards[0]){
-      homeCards[0].querySelector('h2').textContent=d.home_card1_h2;
-      homeCards[0].querySelector('p').textContent=d.home_card1_p;
-      homeCards[0].querySelector('button').textContent=d.home_card1_btn;
-    }
-    if(homeCards[1]){
-      homeCards[1].querySelector('h2').textContent=d.home_card2_h2;
-      homeCards[1].querySelector('p').textContent=d.home_card2_p;
-      homeCards[1].querySelector('button').textContent=d.home_card2_btn;
-    }
-    if(homeCards[2]){
-      homeCards[2].querySelector('h2').textContent=d.home_card3_h2;
-      homeCards[2].querySelector('p').textContent=d.home_card3_p;
-      homeCards[2].querySelector('button').textContent=d.home_card3_btn;
-    }
-    setText('#homeView .homefoot', d.home_foot);
-
-    // Melody view
-    setText('#melodyView h1', d.mel_h1);
-    const melCards=document.querySelectorAll('#melodyView .homecard');
-    if(melCards[0]){
-      melCards[0].querySelector('h2').textContent=d.mel_ac_h2;
-      melCards[0].querySelector('p').textContent=d.mel_ac_p;
-      melCards[0].querySelector('button').textContent=d.open_btn;
-    }
-    if(melCards[1]){
-      melCards[1].querySelector('h2').textContent=d.mel_gt_h2;
-      melCards[1].querySelector('p').textContent=d.mel_gt_p;
-      melCards[1].querySelector('button').textContent=d.open_btn;
-    }
-
-    // Back buttons
-    document.querySelectorAll('.viewbar .backbtn').forEach(b=>{b.textContent=d.back_home});
-
-    // Search view
-    setText('#searchView > p:first-of-type', d.search_p);
-    setText('#searchView .transpose-group strong', d.tr_title);
-    setText('#trReset', d.tr_reset);
-    setText('#trOir', d.tr_hear);
-    setText('#iaxAcCaja strong', d.iax_title);
-    setText('#iaxAcIr', d.iax_go);
-    setText('#iaxAcCancelar', d.iax_cancel);
-    setText('#iaxAcNormal', d.iax_normal);
-    setText('#iaxAcMsg', d.iax_msg);
-    setText('#play', d.play_btn);
-    setText('#searchView [data-salto="-9999"]', d.start_btn);
-    const leg=document.querySelector('#searchView p[style*="text-align:center"]');
-    if(leg) leg.innerHTML=d.bellows_legend;
-
-    // Practice view
-    setText('#practiceView h1', d.pr_h1);
-    setText('#tabAc', d.tab_ac);
-    setText('#tabGt', d.tab_gt);
-    setText('#escTocar', d.esc_hear);
-    setText('#practiceStatus', d.pr_status_init);
-    const prPanels=document.querySelectorAll('#prAc .practicePanel h2');
-    if(prPanels[1]) prPanels[1].textContent=d.pr_ac_h2;
-    setText('#acChordPanel h2', d.ac_chord_h2);
-    setText('#acChordOir', d.ac_chord_hear);
-    setText('#acChordInfo', d.ac_chord_info);
-    if(prPanels[3]) prPanels[3].textContent=d.tip_h2;
-    if(prPanels[3] && prPanels[3].nextElementSibling) prPanels[3].nextElementSibling.textContent=d.tip_p;
-    if(prPanels[4]) prPanels[4].textContent=d.bass_h2;
-    setText('#bjInfo', d.bass_info);
-
-    // Guitar practice
-    const gtPanels=document.querySelectorAll('#prGt .practicePanel h2');
-    if(gtPanels[0]) gtPanels[0].textContent=d.gt_h2;
-    setText('#pararG', d.gt_stop);
-    if(gtPanels[1]) gtPanels[1].textContent=d.gt_chords_h2;
-    setText('#aOir', d.gt_strum);
-    if(gtPanels[2]) gtPanels[2].textContent=d.gt_strums_h2;
-    setText('#rIr', d.gt_strum_go);
-    if(gtPanels[3]) gtPanels[3].textContent=d.gt_circles_h2;
-    setText('#cOir', d.gt_circle_hear);
-    if(gtPanels[4]) gtPanels[4].textContent=d.gt_scales_h2;
-    if(gtPanels[5]) gtPanels[5].textContent=d.gt_req_h2;
-    setText('#qOir', d.gt_req_go);
-
-    // Guitar melody view
-    setText('#guitarView h2', d.gmel_h2);
-    setText('#gPlay', d.play_btn);
-    setText('#gAtras', d.gmel_back);
-    setText('#iaxGtCaja strong', d.iax_title);
-    setText('#iaxGtIr', d.iax_go);
-    setText('#iaxGtCancelar', d.iax_cancel);
-    setText('#iaxGtNormal', d.iax_normal);
-    setText('#iaxGtMsg', d.iax_msg);
-
-    // Theme button label sync
-    const root=document.documentElement;
-    const isDark=root.getAttribute('data-theme')==='dark' || (!root.getAttribute('data-theme') && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    document.querySelectorAll('[data-theme-toggle]').forEach(btn=>{
-      btn.textContent=isDark ? d.theme_light : d.theme_dark;
-    });
-  }
-
-  document.querySelectorAll('[data-lang-btn]').forEach(btn=>{
-    btn.addEventListener('click', ()=>applyLang(btn.dataset.langBtn));
-  });
-
-  // Keep theme button label synced with selected language
-  document.querySelectorAll('[data-theme-toggle]').forEach(btn=>{
-    btn.addEventListener('click', ()=>setTimeout(()=>applyLang(currentLang), 0));
-  });
-
-  // Active nav highlighting + jump to Chords section
-  function setActiveNav(key){
-    document.querySelectorAll('#mainMenu .nav-btn').forEach(b=>{
-      b.classList.toggle('is-active', b.dataset.nav===key);
-    });
-  }
-  document.querySelectorAll('[data-go]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const navKey=btn.dataset.nav || btn.dataset.go;
-      setActiveNav(navKey);
-      if(btn.dataset.tab==='ac'){
-        const tabAc=document.getElementById('tabAc');
-        if(tabAc) tabAc.click();
-      }
-      if(btn.dataset.jump){
-        setTimeout(()=>{
-          const target=document.getElementById(btn.dataset.jump);
-          if(target) target.scrollIntoView({behavior:'smooth', block:'start'});
-        }, 60);
-      }
-    });
-  });
-
-  try{
-    const saved=localStorage.getItem(LANG_KEY);
-    if(saved==='en' || saved==='es') currentLang=saved;
-  }catch(_){}
-  applyLang(currentLang);
-})();
-</script>
+<style>#caja button{position:relative}#caja button[data-rep]::after{content:attr(data-rep);position:absolute;top:-8px;right:-6px;background:#ffd23f;color:#000;border-radius:10px;padding:0 5px;font-size:.75rem;font-weight:800;z-index:2}</style>
 </body>
 </html>
